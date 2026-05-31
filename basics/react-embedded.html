@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <!-- Now Project has React in it. By adding these 2 script tags, we can inject React.-->
+    <script
+      crossorigin
+      src="https://unpkg.com/react@18/umd/react.development.js"
+    ></script>
+    <script
+      crossorigin
+      src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"
+    ></script>
+
+    <!-- writting our own react code -->
+    <script>
+      // create a heading element
+      const headingTag = React.createElement(
+        "h1",
+        {},
+        "Hello World from React lib",
+      );
+
+      // created a root for react. Everything we render we will render inside this root
+      const root = ReactDOM.createRoot(document.getElementById("root"));
+      // Grabbing the div tag. this is our root, we will render everything inside that "div" tag
+
+      // added the headingTag inside the roo to render it
+      root.render(headingTag);
+    </script>
+  </body>
+</html>

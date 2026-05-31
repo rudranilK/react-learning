@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div id="root">
+      <!-- <h1>Hello World</h1> -->
+      <script>
+        // Adding a H1 tag to the Page/DOM
+        const heading = document.createElement("h1");
+
+        // Assigning Content of the html with this
+        heading.innerHTML = "Hello World from Javascript New!";
+
+        // Access the Div element by id
+        const root = document.getElementById("root");
+
+        // Attach the heading element to the div as in Inside Div
+        root.appendChild(heading);
+      </script>
+    </div>
+  </body>
+</html>
