@@ -1,103 +1,86 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 
-// create a heading element
+// create a heading element using React
 const headingTag = React.createElement(
   "h1",
   {
     id: "heading",
   },
-  "Hello World from React lib",
+  "Namaste React H1",
 );
 
-// created a root for react. Everything we render we will render inside this root
+// JSX
+//* 1.
+// const jsxHeading = <h1 id="heading">Namaste React using JSX</h1>;
+
+//* 2.
+// const jsxHeading = <h1 className="heading">Namaste React using JSX</h1>;
+
+//* 3.
+const jsxHeading = (
+  <h1 className="heading" tabIndex="5">
+    Namaste React using JSX
+  </h1>
+);
+
+//? Functional Components
+//* Name it with capital letter
+const HeadingComponent = () => {
+  return <h1 className="heading">Namaster react functional component</h1>;
+};
+
+//* 2nd component -> returns a div that has a h1 in it
+const HeadingComponent2 = () => (
+  <div id="container">
+    <h1 className="heading">Namaster react functional component 2</h1>
+  </div>
+);
+
+//* creating a react element
+const heading = HeadingComponent2();
+
+const Title = () => (
+  <h1 className="head" tabIndex="5">
+    Namaste Title Component
+  </h1>
+);
+
+//* 3rd component -> returns a div that holds the title component
+const HeadingComponent3 = () => (
+  <div id="container">
+    <Title />
+    <h1 className="heading">Namaster react functional component 3</h1>
+  </div>
+);
+
+//* render using both ways
+
+console.log(headingTag);
+console.log(jsxHeading);
+// console.log(combined);
+
+//* JS inside JSX
+
+const num = 100;
+
+const BodyComponet = () => (
+  <div id="container">
+    <h2> Number : {num + 200}</h2>
+    <h1 className="body">Namaste REACT body</h1>
+  </div>
+);
+
+//* ADDing React element inside components ,
+//* react elements are just objects, hence can be injected inside functional components
+const BodyComponet2 = () => (
+  <div id="container">
+    {jsxHeading}
+    <h1 className="body">Namaste REACT body</h1>
+  </div>
+);
+
 const root = ReactDOM.createRoot(document.getElementById("root"));
-// Grabbing the div tag from HTML. this is our root, we will render everything inside that "div" tag
 
-// added the headingTag inside the roo to render it
-root.render(headingTag);
-
-/**
- *
- * <div id="parent">
- *      <div id="child">
- *          <h1></h1>
- *      </div>
- * </div>
- */
-
-const heading = React.createElement(
-  "h1",
-  {
-    id: "heading",
-  },
-  "This is 3rd child - heading",
-);
-const heading2 = React.createElement(
-  "h2",
-  {
-    id: "heading-two",
-  },
-  "This is 4th child - heading",
-);
-const childDiv = React.createElement(
-  "div",
-  {
-    id: "child",
-  },
-  [heading, heading2],
-);
-const parentDiv = React.createElement(
-  "div",
-  {
-    id: "parent",
-  },
-  childDiv,
-);
-
-root.render(parentDiv);
-
-/**
- *
- * <div id="parent">
- *      <div id="child1">
- *          <h1>Heading 1</h1>
- *          <h2>Heading 2</h1>
- *      </div>
- *      <div id="child2">
- *          <h1>Heading 1</h1>
- *          <h2>Heading 2</h1>
- *      </div>
- * </div>
- */
-
-const parent = React.createElement(
-  "div",
-  {
-    id: "parent",
-  },
-  [
-    React.createElement(
-      "div",
-      {
-        id: "child1",
-      },
-      [
-        React.createElement("h1", {}, "Heading 1"),
-        React.createElement("h2", {}, "Heading 2"),
-      ],
-    ),
-    React.createElement(
-      "div",
-      {
-        id: "child2",
-      },
-      [
-        React.createElement("h1", {}, "Heading 1"),
-        React.createElement("h2", {}, "Heading 2"),
-      ],
-    ),
-  ],
-);
-
-root.render(parent);
+// root.render(heading);
+root.render(<BodyComponet2 />);

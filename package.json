@@ -17,6 +17,8 @@
   "author": "",
   "type": "commonjs",
   "scripts": {
+    "start-dev": "parcel ./src/index.html",
+    "build": "parcel build ./src/index.html",
     "test": "jest"
   },
   "devDependencies": {
